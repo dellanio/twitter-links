@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>Configurar o link</title>
+  <style>%%STYLE%%</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="water"></div></div>
+  <main>
+    <div class="toolbar">
+      <a class="pill" id="home" href="./index.html">← Voltar à prévia</a>
+      <button type="button" id="clear">Limpar links</button>
+    </div>
+    <h1>Configure o <span class="accent">link.</span></h1>
+    <p id="help">O perfil, o canal e o post são exemplos da referência. Troque os links antes de publicar.</p>
+    <form class="card" novalidate>
+      <fieldset>
+        <legend><span>01</span> Perfil e canal</legend>
+        <div class="fields">
+          <label>Perfil do X
+            <input name="x" placeholder="@seuperfil" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Nome do canal
+            <input name="channel" placeholder="Seu canal" maxlength="36" autocomplete="off">
+          </label>
+          <label class="wide">Link do Telegram
+            <input name="telegram" type="url" placeholder="https://t.me/seucanal" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>02</span> Curtir e repostar</legend>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="fixed" checked>Post fixo</label>
+          <label><input type="radio" name="mode" value="visitor">Post colado pelo visitante</label>
+        </div>
+        <label id="post-field">
+          <input name="post" type="url" aria-label="Link do post fixo" placeholder="https://x.com/perfil/status/123" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint" id="post-hint"></p>
+      </fieldset>
+      <fieldset>
+        <legend><span>03</span> Espera e destino</legend>
+        <div class="fields">
+          <label>Ao voltar à aba
+            <span class="duration"><input name="returnSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
+          </label>
+          <label>Sem trocar de aba
+            <span class="duration"><input name="nextSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
+          </label>
+        </div>
+        <p class="hint">O tempo começa em cada clique. O site não confirma ações no X ou no Telegram.</p>
+        <div class="fields destination">
+          <label>Link final
+            <input name="destination" type="url" placeholder="https://seusite.com/conteudo" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Idioma inicial
+            <select name="language">
+              <option value="pt">Português</option><option value="en">English</option>
+              <option value="es">Español</option><option value="fr">Français</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <div class="buttons">
+        <button type="submit" value="preview">Salvar e testar</button>
+        <button type="submit" class="primary" value="download">
+          <svg height="18" width="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          Baixar site
+        </button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <p class="foot">A prévia fica neste navegador. Para publicar, baixe o <strong>index.html</strong> sem o editor. O destino fica no arquivo, então use apenas links que possam ser públicos.</p>
+  </main>
+  <script id="template" type="application/json">%%TEMPLATE%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

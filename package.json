@@ -1,0 +1,14 @@
+{
+  "name": "desbloqueio-social",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0 --directory dist"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Drop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232d303a'/%3E%3Cpath d='M14 18a4 4 0 0 0 6 0l4-4a4.24 4.24 0 1 0-6-6l-2 2m2 4a4 4 0 0 0-6 0l-4 4a4.24 4.24 0 1 0 6 6l2-2' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>%%STYLE%%</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><div class="water"></div></div>
+  %%EDITOR%%
+  <select class="language" id="language" aria-label="Idioma">
+    <option value="pt">Português</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="chain" viewBox="0 0 24 24">
+      <path d="M10 14a4.3 4.3 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1 1M14 10a4.3 4.3 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1-1"/>
+    </symbol>
+    <symbol id="x-mark" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#000"/>
+      <path fill="#fff" fill-rule="evenodd" d="M6 6h5.2l4.1 5.5L20.1 6h1.5l-5.7 6.4L22.8 22h-5.2l-4.4-6.1L7.8 22H6.3l6.3-7ZM8.1 7.1 18.2 21h2.5L10.6 7.1Z"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="14" fill="#22a8e8"/>
+      <path fill="white" d="M6.3 13.5 20 8c.8-.3 1.2.1 1.1.9l-2.4 11.3c-.2.9-.8 1.1-1.5.6l-4.4-3.3-2.2 2.1.4-3.8 7.3-6-9 5.4-3-.9q-1-.4 0-.8Z"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zm3 0V7a4 4 0 0 1 8-1"/></symbol>
+  </svg>
+  <main class="layout">
+    <section class="intro">
+      <div class="accounts">
+        <a class="pill" id="profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#x-mark"/></svg><span></span></a>
+        <a class="pill" id="channel" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg><span></span></a>
+      </div>
+      <h1><span id="lead"></span> <span class="accent" id="accent"></span></h1>
+      <p id="summary"></p>
+      <ol id="checklist"></ol>
+    </section>
+    <section class="card" aria-labelledby="heading">
+      <header class="top"><span id="how"></span><span id="position"></span></header>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="panel">
+        <span class="number" aria-hidden="true"></span>
+        <svg class="icon" aria-hidden="true"><use href="#chain"/></svg>
+        <div class="tag" id="tag"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <p id="description"></p>
+        <div class="entry">
+          <input id="url" type="url" inputmode="url" spellcheck="false" autocorrect="off" autocapitalize="none" aria-describedby="message" autocomplete="off" maxlength="2048">
+          <button id="paste" class="primary" type="button"></button>
+        </div>
+        <a class="primary action" id="action" target="_blank" rel="noopener noreferrer" hidden></a>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+      <nav>
+        <button id="back" type="button"></button>
+        <span class="dots" aria-hidden="true"></span>
+        <button id="next" type="button"></button>
+      </nav>
+      <p id="count"></p>
+    </section>
+  </main>
+  <noscript>Ative o JavaScript para abrir esta página.</noscript>
+  <script id="campaign" type="application/json">%%CAMPAIGN%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

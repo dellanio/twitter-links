@@ -1,0 +1,44 @@
+main { width: min(100% - 32px, 720px); margin: 28px auto 40px }
+.toolbar, .buttons { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.toolbar { font-size: .91rem; margin-bottom: 25px }
+#clear { background: transparent; color: var(--blue); box-shadow: none; padding: 10px 6px }
+#clear:hover { text-decoration: underline; transform: none }
+h1 { font-size: clamp(2rem, 6vw, 3.1rem); margin-bottom: 10px }
+form { margin-top: 20px }
+.card { padding: clamp(18px, 4vw, 30px) }
+fieldset { min-width: 0; padding: 0; margin: 0; border: none }
+fieldset:not(:last-of-type) {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+legend { display: flex; align-items: center; padding: 0; margin: 0 0 14px; font-size: 1.15rem; font-weight: 800 }
+legend span { background: #e3ecf9; padding: 5px 10px; color: var(--blue); border-radius: 20px; font-size: .86rem; margin-right: 9px }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px }
+.wide { grid-column: 1 / -1 }
+label { display: flex; flex-direction: column; gap: 7px; font-size: .9rem; font-weight: 800; min-width: 0 }
+input:not([type=radio]), select { padding: 11px 13px; width: 100%; height: 43px; font-weight: 500; font-size: 1rem; border-radius: 12px }
+.duration { position: relative }
+.duration span { position: absolute; right: 12px; top: 14px; color: var(--muted); font-weight: 500; pointer-events: none }
+.duration input[type=number] { padding-right: 85px }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px }
+.choices label { flex-direction: row; align-items: center; cursor: pointer; color: var(--muted) }
+.choices label:has(:checked) { color: var(--blue) }
+input[type=radio] { margin: 0; width: 17px; height: 17px; accent-color: var(--blue) }
+#post-field { margin-top: 12px }
+.hint, .foot, #status { color: var(--muted); font-size: .9rem; margin-top: 9px }
+.foot { text-align: center; text-wrap: balance; margin: 18px 8px }
+.destination { margin-top: 16px; grid-template-columns: minmax(0, 1fr) minmax(150px, 28%) }
+.buttons { margin-top: 24px; justify-content: flex-end }
+.buttons button { padding: 14px 24px }
+[aria-invalid="true"] { border-color: var(--error) }
+.error { font-size: .86rem; font-weight: 500; color: var(--error) }
+#status { text-align: right; color: var(--ok) }
+#status:empty { display: none }
+@media (max-width: 560px) {
+  main { margin-top: 16px }
+  .fields { grid-template-columns: minmax(0, 1fr) }
+  .toolbar { margin-bottom: 20px }
+  .buttons { display: grid; grid-template-columns: 1fr }
+  #status { text-align: center }
+}
