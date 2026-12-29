@@ -4,9 +4,9 @@ Criado por [@dellanioz](https://x.com/dellanioz).
 
 O Linkdrop cria uma página de três etapas para liberar um endereço depois de duas visitas ao X. O editor gera um único arquivo HTML com a ilustração, os ícones, a fonte e toda a lógica da página.
 
-![Linkdrop no computador, com o perfil @dellanioz e as três tarefas antes do acesso](docs/previa.png)
+![Linkdrop na etapa 2 de 3 — Siga @dellanioz no X](docs/linkdrop-dellanioz.png)
 
-[Ver no celular](docs/celular.png) · [Ver o configurador](docs/configurar.png) · [Entender a lógica](ANALISE.md)
+[Ver no celular](docs/linkdrop-dellanioz-mobile.png) · [Ver o configurador](docs/configurar.png) · [Entender a lógica](ANALISE.md)
 
 ## Como funciona
 
