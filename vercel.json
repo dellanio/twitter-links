@@ -1,4 +1,15 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "production",
+  "redirects": [
+    { "source": "/", "destination": "https://x.com/dellanioz", "permanent": false }
+  ],
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 12 * * *" }],
+  "functions": {
+    "api/view.js": { "includeFiles": "generated/campaign.html" }
+  },
+  "rewrites": [
+    { "source": "/api/admin/campaigns/:slug", "destination": "/api/admin/campaigns?slug=:slug" },
+    { "source": "/:slug([a-z0-9-]+)", "destination": "/api/view?slug=:slug" }
+  ]
 }

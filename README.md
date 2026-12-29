@@ -35,7 +35,7 @@ O perfil da campanha pode mudar. O crédito de criação continua apontando para
 ## Publicar
 
 - **Página dos visitantes** — Hospede o `index.html` baixado pelo editor. Esse arquivo funciona sozinho e não exibe o botão de configuração.
-- **Demonstração com editor** — Importe este repositório na Vercel. O [vercel.json](vercel.json) usa `npm run build` e publica `dist/`. O editor fica em `/configurar.html`.
+- **Campanhas na Vercel** — Consulte [configuração e operação](docs/campanhas.md). O editor e a demonstração ficam disponíveis apenas no build local.
 
 O rascunho fica no navegador de quem edita. Para atualizar uma campanha já publicada, exporte o HTML novamente e substitua o arquivo hospedado. Os valores da demonstração ficam em [src/campaign.js](src/campaign.js).
 

@@ -7,7 +7,23 @@ const editable = !!$("#editor");
 const embedded = JSON.parse($("#campaign").textContent);
 const config = (editable && loadDraft()) || parseCampaign(embedded).value;
 const identity = JSON.stringify(config);
-const key = progressKey + (editable ? "demo" : "site");
+const key = progressKey + (editable ? "demo" : "site:" + (embedded.slug || location.pathname));
+const sent = new Set();
+function count(event) {
+  if (!embedded.slug || document.visibilityState !== "visible" || sent.has(event)) return;
+  sent.add(event);
+  try {
+    fetch("/api/event", {
+      method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+      headers: { "Content-Type": "application/json", "X-Linkdrop-Event": "1" },
+      body: JSON.stringify({ slug: embedded.slug, event })
+    }).catch(() => {});
+  } catch { /* Statistics are optional. */ }
+}
+function countVisibleStep() {
+  count("visit");
+  if (flow.step === "unlock") count("unlock");
+}
 let storage, saved;
 for (const name of ["localStorage", "sessionStorage"]) {
   try {
@@ -135,6 +151,7 @@ function show(focus = false) {
   $("#next").hidden = final;
   progress();
   if (focus) $("#heading").focus({ preventScroll: true });
+  countVisibleStep();
 }
 
 function onInput() {
@@ -187,6 +204,7 @@ $("#next").addEventListener("click", () => {
 
 function resume() {
   if (document.hidden) return;
+  countVisibleStep();
   const state = flow.resume(Date.now());
   if (state) {
     warning = state === "early" ? "early" : "";
