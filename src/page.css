@@ -1,165 +1,275 @@
-body {
+body { display: flex; flex-direction: column }
+.defs { position: absolute }
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.controls, .language { display: flex; align-items: center; gap: 8px }
+#editor + .language { margin-inline-start: 12px }
+#editor + .language::before { position: absolute; left: -10px; content: ""; height: 21px; border-left: 1px solid #c4c1bc }
+.language {
+  white-space: nowrap;
+  position: relative;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.language svg:last-of-type { width: 15px; height: 15px; stroke-width: 2.6 }
+.language select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem }
+.layout {
+  width: min(var(--frame), 1020px);
+  margin: auto;
+  padding: 28px 0 54px;
+}
+.ticket {
+  --split: 42%;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--split) minmax(0, 1fr);
+  background: white;
+  border: var(--stroke);
+  border-radius: 28px;
+  box-shadow: 5px 6px 0 var(--ink);
+}
+.cover {
   display: flex;
   flex-direction: column;
-  padding: calc(56px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 42px 38px 26px;
+  background: var(--purple);
+  border-radius: 26px 0 0 26px;
+  container-type: inline-size;
 }
-.symbols { width: 0; height: 0; position: absolute }
-.language, #editor {
-  position: absolute;
-  top: calc(10px + env(safe-area-inset-top));
-  z-index: 2;
-  font-size: 14px;
-  height: 37px;
+h1 {
+  position: relative;
+  z-index: 1;
+  font-weight: 860;
+  font-size: 3.5rem;
+  font-size: min(16.35cqw, 3.78rem);
+  line-height: .98;
+  letter-spacing: -.061em;
+  word-spacing: .04em;
 }
-.language { right: 12px; padding: 8px 10px; border-radius: 10px }
-#editor { left: 12px; padding: 8px 12px; color: var(--blue) }
-.layout {
-  width: 100%;
-  max-width: 1040px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  gap: 48px;
-  align-items: center;
-}
-.accounts { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 3px 12px }
-.accounts a { max-width: 100% }
-.accounts svg { width: 28px; height: 28px; flex: none }
-.accounts span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-h1 { font-size: clamp(2.2rem, 8vh, 3.8rem); margin-bottom: 10px }
-#checklist { padding: 0; margin: 16px 0 0; list-style: none }
-#checklist li {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font-weight: 800;
-  border-radius: 16px;
-  padding: 12px 16px;
-  margin-top: 8px;
+#lead { display: block }
+.underscore { display: inline-block; position: relative }
+.underscore svg { position: absolute; width: 103%; bottom: -.19em; left: -1%; height: .27em; z-index: -1 }
+:lang(hi) h1 { line-height: 1.23; letter-spacing: -.02em }
+.art { position: relative; width: 100%; aspect-ratio: 360 / 275; margin-block: auto; pointer-events: none }
+.art img, .decor { position: absolute; height: 100%; width: 100%; object-fit: contain; inset: 0 }
+.art img { height: 104%; top: -7%; transform: translateX(-1%); animation: float 6s ease-in-out infinite }
+@keyframes float { 50% { transform: translate(-1%, -2%) rotate(2deg) } }
+.owner { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+#profile span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#profile {
+  min-width: 0;
   min-height: 44px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.03rem;
+  letter-spacing: -.02em;
 }
-#checklist li::before { content: "○"; color: var(--muted) }
-#checklist li.done::before { content: "✓"; color: var(--ok) }
-#checklist li::after {
-  content: attr(data-label);
-  margin-left: auto;
-  font-size: .85rem;
-  white-space: nowrap;
-  color: var(--muted);
+#profile svg:last-child { width: 15px; height: 15px; stroke-width: 2.3 }
+.barcode {
+  width: 94px;
+  height: 29px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px,
+    currentColor 4px 5px, transparent 5px 7px, currentColor 7px 11px, transparent 11px 13px,
+    currentColor 13px 14px, transparent 14px 16px, currentColor 16px 19px,
+    transparent 19px 22px, currentColor 22px 23px, transparent 23px 25px);
 }
-.top, nav { display: flex; align-items: center; justify-content: space-between }
-.top { font-weight: 800; margin-bottom: 10px; color: var(--muted) }
-.bars, .entry { display: flex; gap: 8px }
-.bars { margin-bottom: 14px }
-.bars i { flex: 1; height: 5px; border-radius: 6px; background: var(--line) }
-.bars .active { background: var(--blue) }
-.panel { position: relative; overflow-wrap: anywhere }
-.number {
+.seam { position: absolute; left: var(--split); inset-block: 0; width: 2px; color: var(--ink);
+  background: repeating-linear-gradient(currentColor 0 8px, transparent 8px 15px) }
+.seam::before, .seam::after {
   position: absolute;
-  top: -6px;
-  right: 0;
-  font-size: 4.5rem;
-  font-weight: 900;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 2px #a9bdd6;
-  user-select: none;
+  content: "";
+  width: 32px;
+  height: 16px;
+  left: -17px;
+  background: var(--paper);
+  border: var(--stroke);
 }
-.icon {
-  display: block;
-  width: 60px;
-  height: 60px;
-  background: var(--text);
-  border-radius: 22px;
-  stroke: white;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-  fill: none;
-  padding: 15px;
-  margin: 0 0 13px;
-  animation: bob 3s infinite ease-in-out;
+.seam::before { top: -2px; border-top: 0; border-radius: 0 0 20px 20px }
+.seam::after { bottom: -2px; border-bottom: 0; border-radius: 20px 20px 0 0; box-shadow: 0 6px var(--paper) }
+.card {
+  min-width: 0;
+  min-height: 534px;
+  display: flex;
+  flex-direction: column;
+  padding: 50px clamp(34px, 5vw, 64px) 36px;
 }
-.icon.brand {
+#checklist {
+  list-style: none;
   padding: 0;
-  stroke: none;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 -6px 46px;
+}
+#checklist li {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  color: #6f6d77;
+  font-size: .82rem;
+  font-weight: 600;
+  gap: 8px;
+  width: 60px;
+}
+#checklist li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 33px);
+  width: var(--connector);
+  border-top: 2px dashed #d6d4dd;
+}
+#checklist { container-type: inline-size }
+#checklist li { --connector: calc((100cqw - 60px) / 3 - 66px) }
+#checklist li.done:not(:last-child)::after { border-top: 2px solid var(--ink) }
+#checklist li div {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  border: 3px solid var(--blue);
-  background: white;
-  margin-bottom: 10px;
+  border: 1.5px solid var(--line);
+  background: #faf9fb;
+  transition: background .2s;
 }
-.tag {
-  background: #1769d118;
-  border-radius: 30px;
-  width: fit-content;
-  padding: 6px 12px;
-  font-size: .85rem;
-  color: var(--blue);
+#checklist .line { width: 22px; height: 22px }
+#checklist li:is(.done,[aria-current]) { color: var(--ink); font-weight: 700 }
+#checklist li:is(.done,[aria-current]) div { border: var(--stroke); background: var(--lime) }
+#checklist li[aria-current] div { background: var(--purple); box-shadow: 2px 2px var(--ink) }
+.panel { margin-block: auto }
+#tag {
+  text-transform: uppercase;
+  font-size: .77rem;
+  letter-spacing: .11em;
+  font-weight: 750;
+  color: var(--purple-deep);
+}
+h2 {
+  font-size: clamp(1.85rem, 3vw, 2.38rem);
+  letter-spacing: -.047em;
+  word-spacing: .04em;
+  margin: 8px 0 10px;
+  line-height: 1.12;
   font-weight: 800;
+  overflow-wrap: anywhere;
+  outline: none;
 }
-h2 { font-size: 1.5rem; margin: 8px 0 10px; outline: none }
-#description { margin-bottom: 16px }
-#url { flex: 1 }
-.action { width: 100%; padding: 20px 24px; font-size: 1.4rem }
-[data-step="repost"] .action { padding: 18px; font-size: 1.5rem }
-[data-step="unlock"] .action { padding: 12px; font-size: 1.75rem }
-#message { min-height: 1.5em; margin: 10px 0; font-size: .9rem }
+#description { font-size: 1rem; color: var(--muted); margin-bottom: 24px }
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px 6px 15px;
+  border: 1.5px solid #b8b7bf;
+  border-radius: 13px;
+  min-height: 60px;
+}
+.entry > svg { color: var(--muted) }
+.entry:focus-within { box-shadow: 0 0 0 3px #eee7ff; border-color: var(--purple-deep) }
+.entry:has(input[aria-invalid=true]) { border-color: var(--error) }
+#url { flex: 1; text-overflow: ellipsis; outline: none; border: 0; padding: 0; height: 44px }
+#url::placeholder { font-size: .94rem; color: #77767e; opacity: 1 }
+#paste { flex: none; color: var(--purple-deep); background: var(--pale); gap: 6px; font-size: .9rem; border-radius: 8px; padding: 0 13px }
+#paste:hover { background: #e3d9ff }
+#paste .line { width: 18px; height: 18px }
+#action { width: 100%; min-height: 60px }
+#message { min-height: 34px; font-size: .87rem; padding: 5px 0; color: var(--muted) }
 #message.error { color: var(--error) }
 #message.good { color: var(--ok) }
-nav { gap: 6px }
-.dots { color: var(--blue); letter-spacing: 6px; flex: none }
-#next.dim { opacity: .4 }
-[data-step="unlock"] #next { visibility: hidden }
-#count { text-align: center; margin-top: 12px }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) } }
-@keyframes bob { 50% { transform: translateY(-7px) rotate(-3deg) } }
-.intro > *, .card { animation: rise .55s cubic-bezier(.2,.7,.2,1) backwards }
-.intro h1 { animation-delay: .08s }
-.intro p, #checklist { animation-delay: .16s }
-.sky i {
-  position: absolute;
-  bottom: -40px;
-  width: var(--size);
-  aspect-ratio: 1;
-  border: 2px solid var(--blue);
-  border-radius: 35%;
-  opacity: .17;
-  animation: riseSquare linear infinite;
+.nav { display: flex; gap: 12px; align-items: center }
+#back { padding: 0 10px 0 0; gap: 6px }
+#back svg { transform: rotate(180deg) }
+#back:hover { color: var(--purple-deep) }
+#next { flex: 1; gap: 12px }
+#next[aria-disabled=true] {
+  color: #55535a;
+  background: #e7e6eb;
+  border-color: #e7e6eb;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }
-.sky span {
-  position: absolute;
-  top: -32px;
-  color: #8fbce6;
-  opacity: .8;
-  text-shadow: 0 0 4px white;
-  animation: fall linear infinite;
+[data-step="unlock"] #action { background: var(--lime); box-shadow: 3px 3px var(--ink) }
+[data-step="unlock"] #action .social { display: none }
+[data-step="unlock"] #message { min-height: 12px }
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: .86rem;
+  margin-top: 26px;
 }
-@keyframes riseSquare { to { transform: translateY(-118vh) rotate(260deg) } }
-@keyframes fall { to { transform: translate(var(--dx), calc(100vh + 64px)) rotate(360deg) } }
-@media (max-width: 899px) {
-  .layout { max-width: 480px; grid-template-columns: minmax(0, 1fr); gap: 24px }
-  .intro { text-align: center }
-  .accounts { justify-content: center }
-  #checklist { display: none }
+.note svg { width: 17px; height: 17px }
+.byline { margin-top: 24px }
+@media (max-width: 1000px) {
+  .cover { padding: 40px 27px 27px }
+  .card { padding: 42px 36px 32px; min-height: 500px }
 }
-@media (max-width: 760px) {
-  .layout { gap: 12px }
-  h1 { font-size: 2.2rem }
-  #summary { display: none }
+@media (max-width: 840px) {
+  .layout { width: min(100% - 40px, 520px); padding: 18px 0 30px }
+  .ticket { grid-template-columns: 100%; border-radius: 22px; box-shadow: 4px 4px var(--ink) }
+  .cover { border-radius: 20px 20px 0 0; padding: 27px; display: block; position: relative }
+  h1 { font-size: min(9.2cqw, 2.7rem); line-height: 1.04 }
+  .owner { margin-top: 18px }
+  #profile { max-width: 52%; font-size: .95rem }
+  .barcode { display: none }
+  .art { position: absolute; width: 48%; right: 1%; top: 50%; transform: translateY(-50%) }
+  .art img { width: 102%; height: 103%; left: -2% }
+  .seam { position: relative; left: 0; width: 100%; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 14px) }
+  .seam::before, .seam::after { border: var(--stroke); width: 12px; height: 24px; top: -13px }
+  .seam::before { left: -2px; border-left: 0; border-radius: 0 20px 20px 0 }
+  .seam::after { right: -2px; left: auto; border-right: 0; border-radius: 20px 0 0 20px; box-shadow: 4px 0 var(--paper) }
+  .card { min-height: 0; padding: 30px 27px 26px }
+  #checklist { margin-bottom: 30px }
+  #description { margin-bottom: 18px }
+  .byline { margin-top: 14px }
 }
-@media (max-width: 439px) {
-  nav button { padding: 14px 15px }
-  .dots { letter-spacing: 3px }
-  .accounts { margin-inline: 0; flex-wrap: nowrap; gap: 7px }
-  .accounts a { min-width: 0; padding-inline: 13px }
-  .accounts span { font-size: clamp(.81rem, 4.1vw, 1rem) }
+@media (max-width: 560px) {
+  .layout { padding: 12px 0 14px }
+  .language { font-size: .8rem; gap: 5px; padding-inline: 5px }
+  #editor span { display: none }
+  #editor { padding: 0; width: 44px }
+  #editor svg { width: 21px; height: 21px }
+  #editor + .language { margin-inline-start: 8px }
+  .cover { padding: 25px 22px 13px }
+  h1 { font-size: 9.7cqw }
+  .owner { margin-top: 12px }
+  #profile { gap: 5px; font-size: .89rem }
+  #profile .line { width: 17px; height: 17px }
+  .art { right: .5%; width: 46% }
+  .card { padding: 26px 21px 22px }
+  #checklist { margin: 0 -8px 28px }
+  #checklist li { font-size: .75rem; gap: 6px; --connector: calc((100cqw - 60px) / 3 - 50px) }
+  #checklist li div { width: 40px; height: 40px }
+  #checklist .line { width: 19px; height: 19px }
+  #checklist li:not(:last-child)::after { top: 19px; left: calc(50% + 25px) }
+  h2 { font-size: 1.78rem }
+  #description { font-size: .95rem; line-height: 1.4 }
+  .entry { padding-inline: 10px 5px; min-height: 54px; gap: 6px }
+  #paste { padding: 0 9px; font-size: .86rem }
+  #url::placeholder { font-size: .875rem }
+  #message { min-height: 31px; font-size: .82rem }
+  #next { padding-inline: 12px; font-size: .98rem; gap: 8px }
+  #action, #next { min-height: 52px }
+  .note { margin-top: 20px; font-size: .8rem }
 }
-@media (max-width: 374px) {
-  body { padding-inline: 10px }
-  .card { padding: 16px }
-  .dots { letter-spacing: 1px; font-size: .85rem }
-  nav button, #paste { padding-inline: 12px; font-size: .91rem }
-  .accounts a { padding: 8px 9px; gap: 5px }
-  .accounts svg { width: 24px; height: 24px }
+@media (max-width: 370px) {
+  .language svg:first-child { display: none }
+  #editor + .language { margin-inline-start: 2px }
+  #editor + .language::before { left: -4px }
+  .controls { gap: 5px }
+  .layout { width: calc(100% - 28px) }
+  .cover, .card { padding-inline: 16px }
+  .entry > svg, #paste svg { display: none }
+  #back { font-size: .88rem; padding: 0 }
+  .note { font-size: .76rem }
+  #profile { font-size: .78rem }
 }
-@media (max-width: 330px) { .dots { display: none } }

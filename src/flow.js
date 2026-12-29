@@ -1,7 +1,8 @@
 import { postUrl } from "./campaign.js";
 
-export const steps = ["paste", "follow", "telegram", "repost", "unlock"];
-const social = steps.slice(1, 4);
+export const steps = ["paste", "follow", "repost", "unlock"];
+export const tasks = steps.slice(0, -1);
+const social = tasks.slice(1);
 
 // Um clique pode ser concluído na volta à aba ou ao avançar após o prazo maior.
 // O tempo mede o intervalo desde o clique, sem afirmar que a rede confirmou a ação.
@@ -19,7 +20,7 @@ export class Flow {
     const limit = this.input ? 1 + this.done.size : 0;
     this.index = Number.isInteger(saved.index) ? Math.max(0, Math.min(limit, saved.index)) : 0;
     const p = saved.pending;
-    if (p && p.name === social[this.done.size] && Number.isSafeInteger(p.start)
+    if (p && social.includes(p.name) && p.name === social[this.done.size] && Number.isSafeInteger(p.start)
         && p.start > 0 && p.start <= now && this.input) {
       this.pending = { name: p.name, start: p.start };
       // Uma nova carga também pode ser o retorno do aplicativo externo.
@@ -29,7 +30,7 @@ export class Flow {
 
   get step() { return steps[this.index]; }
   get completed() { return Number(!!postUrl(this.input)) + this.done.size; }
-  get unlocked() { return this.completed === 4; }
+  get unlocked() { return this.completed === tasks.length; }
 
   isDone(step) {
     if (step === "paste") return !!postUrl(this.input);
@@ -40,7 +41,6 @@ export class Flow {
   get target() {
     switch (this.step) {
       case "follow": return "https://x.com/" + this.config.x;
-      case "telegram": return this.config.telegram;
       case "repost": return this.config.post || postUrl(this.input);
       case "unlock": return this.unlocked ? this.config.destination : "";
       default: return "";
