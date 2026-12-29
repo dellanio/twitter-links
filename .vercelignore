@@ -1,0 +1,9 @@
+.env*
+tests/
+supabase/
+docs/
+*.md
+generated/
+dist/
+production/
+tools/
