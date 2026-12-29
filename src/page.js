@@ -1,5 +1,5 @@
-import { loadDraft, parseCampaign, languages } from "./campaign.js";
-import { Flow, steps } from "./flow.js";
+import { loadDraft, parseCampaign, languages, progressKey } from "./campaign.js";
+import { Flow, steps, tasks } from "./flow.js";
 import { words } from "./words.js";
 
 const $ = selector => document.querySelector(selector);
@@ -7,7 +7,7 @@ const editable = !!$("#editor");
 const embedded = JSON.parse($("#campaign").textContent);
 const config = (editable && loadDraft()) || parseCampaign(embedded).value;
 const identity = JSON.stringify(config);
-const key = "social-drop:progress:v1:" + (editable ? "demo" : "site");
+const key = progressKey + (editable ? "demo" : "site");
 let storage, saved;
 for (const name of ["localStorage", "sessionStorage"]) {
   try {
@@ -32,45 +32,50 @@ function save() {
 }
 
 function label(pattern, n) {
-  return pattern.replace(/\{(x|channel|action|n)\}/g, (_, k) => ({
-    x: config.x, channel: config.channel, n, action: t.buttons[flow.index]
+  return pattern.replace(/\{(x|action|n|total)\}/g, (_, k) => ({
+    x: config.x, n, total: tasks.length, action: t.buttons[flow.index]
   })[k]);
 }
 
-document.title = config.channel + " | @" + config.x;
+document.title = "Linkdrop · @" + config.x;
 $("#profile").href = "https://x.com/" + config.x;
 $("#profile span").textContent = "@" + config.x;
-$("#channel").href = config.telegram;
-$("#channel span").textContent = config.channel;
-$("#url").placeholder = "https://x.com/" + config.x + "/status/......";
+$("#profile").title = "@" + config.x;
+$("#url").placeholder = "x.com/" + config.x + "/status/...";
 $("#url").value = flow.input;
-const list = steps.map(() => $("#checklist").appendChild(document.createElement("li")));
-const bars = [...document.querySelectorAll(".bars i")];
+const icons = ["chain", "user", "heart", "lock"];
+const list = steps.map(() => {
+  const li = document.createElement("li");
+  li.innerHTML = '<div><svg class="line" aria-hidden="true"><use/></svg></div><span></span>';
+  return $("#checklist").appendChild(li);
+});
 
 function translate() {
   document.documentElement.lang = language === "pt" ? "pt-BR" : language;
   t = words[language];
   $("#language").value = language;
   $("#language").setAttribute("aria-label", t.language);
+  $("#locale").textContent = document.documentElement.lang.toUpperCase();
+  if (editable) {
+    $("#editor span").textContent = t.edit;
+    $("#editor").setAttribute("aria-label", t.edit);
+  }
   $("#lead").textContent = t.title[0];
   $("#accent").textContent = t.title[1];
-  $("#summary").textContent = t.summary;
-  $("#how").textContent = t.how;
-  list.forEach((li, i) => {
-    li.textContent = i === 2 ? t.telegram : label(t.headings[i]);
-    li.dataset.label = i === 4 ? t.unlock : label(t.step, i + 1);
-  });
-  $("#url").setAttribute("aria-label", t.field);
-  $("#paste").textContent = t.buttons[0];
-  $("#back").textContent = "← " + t.back;
-  $("#next").textContent = t.next + " →";
+  $("#privacy").textContent = t.privacy;
+  $("#by").textContent = t.by;
+  list.forEach((li, i) => li.querySelector("span").textContent = t.labels[i]);
+  $("#field").textContent = t.field;
+  $("#paste span").textContent = t.buttons[0];
+  $("#back span").textContent = t.back;
+  $("#next span").textContent = t.next;
 }
 
 function status() {
   clearTimeout(timer);
   const remaining = flow.remaining(Date.now());
   const done = flow.isDone(flow.step);
-  $("#next").classList.toggle("dim", !done && remaining !== 0);
+  $("#next").setAttribute("aria-disabled", String(remaining > 0));
   let message = "", style = "";
   if (warning === "clipboard") {
     message = t.clipboard;
@@ -99,34 +104,35 @@ function status() {
 }
 
 function progress() {
-  list.forEach((li, i) => li.classList.toggle("done", flow.isDone(steps[i])));
-  $("#count").textContent = label(t.count, flow.completed);
+  list.forEach((li, i) => {
+    const done = flow.isDone(steps[i]);
+    li.classList.toggle("done", done);
+    if (i === flow.index) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+    li.querySelector("use").setAttribute("href", "#" + (done ? "tick" : icons[i]));
+    li.setAttribute("aria-label", t.labels[i] + (done ? ", " + t.finished : ""));
+  });
   status();
   save();
 }
 
 function show(focus = false) {
   const i = flow.index;
+  const final = flow.step === "unlock";
   $(".card").dataset.step = flow.step;
-  $("#position").textContent = (i + 1) + " / 5";
-  bars.forEach((bar, k) => bar.classList.toggle("active", k <= i));
-  $(".number").textContent = String(i + 1).padStart(2, "0");
-  $(".icon use").setAttribute("href", ["#chain", "#x-mark", "#plane", "#x-mark", "#lock"][i]);
-  $(".icon").classList.toggle("brand", i > 0 && i < 4);
-  $("#tag").textContent = i === 4 ? t.unlock : label(t.tag, i + 1);
+  $("#tag").textContent = final ? t.unlock : label(t.tag, String(i + 1).padStart(2, "0"));
   $("#heading").textContent = label(t.headings[i]);
-  $("#description").textContent = label(t.descriptions[i]);
+  $("#description").textContent = t.descriptions[i];
   $(".entry").hidden = i !== 0;
   $("#action").hidden = i === 0;
   if (i) {
-    $("#action").textContent = t.buttons[i];
+    $("#action span").textContent = t.buttons[i];
     $("#action").href = flow.target;
   } else {
     $("#action").removeAttribute("href");
   }
-  $("#back").disabled = !i;
-  $("#next").disabled = i === 4;
-  $(".dots").textContent = steps.map((_, k) => k === i ? "●" : "○").join("");
+  $("#back").hidden = !i;
+  $("#next").hidden = final;
   progress();
   if (focus) $("#heading").focus({ preventScroll: true });
 }
@@ -159,7 +165,7 @@ $("#language").addEventListener("change", event => {
   show();
 });
 $("#action").addEventListener("click", () => {
-  if (flow.index === 4) return;
+  if (flow.step === "unlock") return;
   flow.open(Date.now());
   warning = "";
   progress();
@@ -196,26 +202,5 @@ window.addEventListener("pageshow", event => {
 });
 document.addEventListener("visibilitychange", () => document.hidden ? flow.leave() : resume());
 
-function animateSky() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const sky = $(".sky");
-  for (let i = 0; i < 54; i++) {
-    const box = i < 9;
-    const particle = document.createElement(box ? "i" : "span");
-    if (box) {
-      particle.style.setProperty("--size", (14 + i * 7 % 30) + "px");
-    } else {
-      particle.textContent = i % 3 ? "●" : "❄";
-      particle.style.fontSize = (i % 3 ? 6 + Math.random() * 7 : 14 + Math.random() * 10) + "px";
-      particle.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
-    }
-    particle.style.left = (box ? 3 + 11 * i : Math.random() * 97) + "%";
-    particle.style.animationDuration = (box ? 16 + i * 5 % 14 : 7 + Math.random() * 9) + "s";
-    particle.style.animationDelay = -(box ? i * 4 : Math.random() * 16) + "s";
-    sky.append(particle);
-  }
-}
-
 translate();
 show();
-animateSky();

@@ -1,9 +1,7 @@
 // Valores de exemplo do editor. O arquivo exportado contém somente a campanha escolhida.
 export const example = {
-  x: "Extin_69",
-  channel: "Extora Ai",
-  telegram: "https://t.me/ExtoraAi",
-  post: "https://x.com/Extin_69/status/2136798704686535067",
+  x: "dellanioz",
+  post: "",
   destination: "https://example.com/",
   returnSeconds: 6,
   nextSeconds: 8,
@@ -37,15 +35,8 @@ export function parseCampaign(fields) {
   const errors = {};
   const x = String(fields.x ?? "").trim().match(profilePattern)?.[1];
   if (!x) errors.x = "Informe um @ ou o link de um perfil do X.";
-  const channel = String(fields.channel ?? "").trim();
-  if (!channel || channel.length > 36) errors.channel = "Use um nome de até 36 caracteres.";
-  const telegram = webUrl(fields.telegram);
-  if (!telegram || !["t.me", "telegram.me", "www.t.me"].includes(telegram.hostname)
-    || !/^\/(?:\+|joinchat\/)?[\w-]+\/?$/.test(telegram.pathname)) {
-    errors.telegram = "Use o link do canal ou convite, como https://t.me/meucanal.";
-  }
   const post = fields.post === "" ? "" : postUrl(fields.post);
-  if (fields.post !== "" && !post) errors.post = "Use um link como https://x.com/perfil/status/123.";
+  if ((fields.mode === "fixed" || fields.post !== "") && !post) errors.post = "Use um link como https://x.com/perfil/status/123.";
   const destination = webUrl(fields.destination);
   if (!destination) errors.destination = "Informe um link completo com https:// ou http://.";
   const returnSeconds = Number(fields.returnSeconds);
@@ -59,16 +50,23 @@ export function parseCampaign(fields) {
   if (!languages.includes(fields.language)) errors.language = "Escolha um idioma.";
   if (Object.keys(errors).length) return { errors };
   return { value: {
-    x, channel, telegram: telegram.href, post, destination: destination.href,
+    x, post, destination: destination.href,
     returnSeconds, nextSeconds, language: fields.language
   }};
 }
 
-export const draftKey = "social-drop:campaign:v1";
+export const draftKey = "social-drop:campaign:v2";
+export const progressKey = "social-drop:progress:v2:";
 
 export function loadDraft() {
   try {
-    const data = JSON.parse(localStorage.getItem(draftKey));
+    const current = localStorage.getItem(draftKey);
+    const data = JSON.parse(current || localStorage.getItem("social-drop:campaign:v1"));
+    // Migra somente os valores de exemplo antigos. Perfis e posts personalizados permanecem.
+    if (!current && data) {
+      if (data.x === "Extin_69") data.x = example.x;
+      if (postUrl(data.post).endsWith("/status/2136798704686535067")) data.post = example.post;
+    }
     return data && parseCampaign(data).value;
   } catch {
     return null;

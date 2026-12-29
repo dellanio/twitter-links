@@ -5,58 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="data:,">
-  <title>Configurar o link</title>
+  <title>Configurar · Linkdrop</title>
   <style>%%STYLE%%</style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><div class="water"></div></div>
+  <header class="topbar">
+    %%LOGO%%
+    <a class="tool" id="home" href="./index.html">
+      <svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      Voltar à prévia
+    </a>
+  </header>
   <main>
-    <div class="toolbar">
-      <a class="pill" id="home" href="./index.html">← Voltar à prévia</a>
+    <div class="intro">
+      <h1>Configure seu link<span>.</span></h1>
       <button type="button" id="clear">Limpar links</button>
     </div>
-    <h1>Configure o <span class="accent">link.</span></h1>
-    <p id="help">O perfil, o canal e o post são exemplos da referência. Troque os links antes de publicar.</p>
+    <p id="help">Defina o perfil, o post e o destino que será liberado.</p>
     <form class="card" novalidate>
       <fieldset>
-        <legend><span>01</span> Perfil e canal</legend>
+        <legend><span>01</span> Perfil e publicação</legend>
         <div class="fields">
           <label>Perfil do X
-            <input name="x" placeholder="@seuperfil" autocomplete="off" spellcheck="false">
-          </label>
-          <label>Nome do canal
-            <input name="channel" placeholder="Seu canal" maxlength="36" autocomplete="off">
-          </label>
-          <label class="wide">Link do Telegram
-            <input name="telegram" type="url" placeholder="https://t.me/seucanal" autocomplete="off" spellcheck="false">
-          </label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><span>02</span> Curtir e repostar</legend>
-        <div class="choices">
-          <label><input type="radio" name="mode" value="fixed" checked>Post fixo</label>
-          <label><input type="radio" name="mode" value="visitor">Post colado pelo visitante</label>
-        </div>
-        <label id="post-field">
-          <input name="post" type="url" aria-label="Link do post fixo" placeholder="https://x.com/perfil/status/123" autocomplete="off" spellcheck="false">
-        </label>
-        <p class="hint" id="post-hint"></p>
-      </fieldset>
-      <fieldset>
-        <legend><span>03</span> Espera e destino</legend>
-        <div class="fields">
-          <label>Ao voltar à aba
-            <span class="duration"><input name="returnSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
-          </label>
-          <label>Sem trocar de aba
-            <span class="duration"><input name="nextSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
-          </label>
-        </div>
-        <p class="hint">O tempo começa em cada clique. O site não confirma ações no X ou no Telegram.</p>
-        <div class="fields destination">
-          <label>Link final
-            <input name="destination" type="url" placeholder="https://seusite.com/conteudo" autocomplete="off" spellcheck="false">
+            <input name="x" placeholder="@dellanioz" autocomplete="off" spellcheck="false">
           </label>
           <label>Idioma inicial
             <select name="language">
@@ -66,9 +37,36 @@
             </select>
           </label>
         </div>
+        <div class="choices" role="radiogroup" aria-label="Post para curtir e repostar">
+          <label><input type="radio" name="mode" value="visitor" checked>Post colado pelo visitante</label>
+          <label><input type="radio" name="mode" value="fixed">Post fixo</label>
+        </div>
+        <label id="post-field" hidden>Link do post fixo
+          <input name="post" type="url" placeholder="https://x.com/dellanioz/status/123" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint" id="post-hint"></p>
+      </fieldset>
+      <fieldset>
+        <legend><span>02</span> Tempos de espera</legend>
+        <div class="fields">
+          <label>Ao voltar à aba
+            <span class="duration"><input name="returnSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
+          </label>
+          <label>Sem trocar de aba
+            <span class="duration"><input name="nextSeconds" type="number" inputmode="numeric" min="1" max="86400"><span>segundos</span></span>
+          </label>
+        </div>
+        <p class="hint">Os dois prazos contam a partir do clique. O site não confirma as ações no X.</p>
+      </fieldset>
+      <fieldset>
+        <legend><span>03</span> Destino final</legend>
+        <label>Link a liberar
+          <input name="destination" type="url" placeholder="https://seusite.com/conteudo" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">Use um endereço público. O destino fica visível no código do HTML.</p>
       </fieldset>
       <div class="buttons">
-        <button type="submit" value="preview">Salvar e testar</button>
+        <button type="submit" class="secondary" value="preview">Salvar e testar</button>
         <button type="submit" class="primary" value="download">
           <svg height="18" width="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           Baixar site
@@ -76,7 +74,8 @@
       </div>
       <p id="status" role="status"></p>
     </form>
-    <p class="foot">A prévia fica neste navegador. Para publicar, baixe o <strong>index.html</strong> sem o editor. O destino fica no arquivo, então use apenas links que possam ser públicos.</p>
+    <p class="foot">A prévia fica neste navegador. O arquivo <strong>index.html</strong> inclui a página do visitante sem o editor.</p>
+    <p class="byline">Criado por <a href="https://x.com/dellanioz" target="_blank" rel="noopener noreferrer">@dellanioz</a></p>
   </main>
   <script id="template" type="application/json">%%TEMPLATE%%</script>
   <script>%%SCRIPT%%</script>

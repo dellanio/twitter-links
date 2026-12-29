@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { example, parseCampaign, postUrl, exportPage } from "../src/campaign.js";
-import { Flow } from "../src/flow.js";
+import { Flow, steps } from "../src/flow.js";
 
+const fixed = "https://x.com/dellanioz/status/456";
 const sample = "https://x.com/alice/status/123";
 function start(settings = {}) {
   const flow = new Flow({ ...example, ...settings });
@@ -32,7 +33,7 @@ test("perfil sem post, ID inválido e domínio diferente mantêm a primeira etap
 
 test("cada ação exige clique e, ao voltar, 6000 ms desde esse clique", () => {
   const flow = start();
-  for (const [i, url] of ["https://x.com/" + example.x, example.telegram, example.post].entries()) {
+  for (const [i, url] of ["https://x.com/dellanioz", sample].entries()) {
     const time = (i + 1) * 10000;
     assert.equal(flow.target, url);
     assert.equal(flow.next(time), false);
@@ -51,7 +52,7 @@ test("cada ação exige clique e, ao voltar, 6000 ms desde esse clique", () => {
 
 test("sem troca de aba, 7999 ms ainda bloqueiam e 8000 ms liberam Avançar", () => {
   const flow = start();
-  for (let now = 10000; now < 40000; now += 10000) {
+  for (let now = 10000; now < 30000; now += 10000) {
     flow.open(now);
     flow.resume(now + 6500);
     assert.equal(flow.remaining(now + 7999), 1);
@@ -77,7 +78,7 @@ test("novo clique reinicia a espera e o tempo configurado prevalece", () => {
 
 test("a espera e o último passo sobrevivem à recarga", () => {
   let flow = start();
-  for (let now = 10000; now < 40000; now += 10000) {
+  for (let now = 10000; now < 30000; now += 10000) {
     flow.open(now);
     flow = new Flow(example, flow.snapshot(), now + 5900);
     assert.equal(flow.next(now + 5999), false);
@@ -89,38 +90,55 @@ test("a espera e o último passo sobrevivem à recarga", () => {
   assert.equal(restored.target, example.destination);
 });
 
-test("trocar o post após voltar preserva perfil e canal e só repete o post variável", () => {
-  for (const post of ["", example.post]) {
+test("trocar o post após voltar preserva o perfil e só repete o post variável", () => {
+  for (const post of ["", fixed]) {
     const flow = start({ post });
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 2; i++) {
       flow.open(100);
-      if (i === 3) assert.equal(flow.target, post || sample);
+      if (i === 2) assert.equal(flow.target, post || sample);
       flow.next(8100);
     }
-    for (let i = 0; i < 4; i++) flow.back();
+    for (let i = 0; i < 3; i++) flow.back();
     flow.edit("x.com/bob/status/222");
     assert.equal(flow.isDone("repost"), !!post);
-    assert.equal(flow.isDone("telegram"), true);
-    for (let i = 0; i < 3; i++) assert.equal(flow.next(9000), true);
+    assert.equal(flow.isDone("follow"), true);
+    for (let i = 0; i < 2; i++) assert.equal(flow.next(9000), true);
     assert.equal(flow.target, post || "https://x.com/bob/status/222");
     assert.equal(flow.next(9000), !!post);
   }
 });
 
-test("aplica validação ao formulário e aceita links de convite", () => {
-  const { value } = parseCampaign({ ...example, telegram: "https://t.me/+abc-def", x: "https://twitter.com/test_1/", post: "" });
+test("valida a configuração e aceita o endereço de um perfil", () => {
+  const { value } = parseCampaign({ ...example, x: "https://twitter.com/test_1/", post: "" });
   assert.equal(value.x, "test_1");
   assert.equal(value.post, "");
   for (const [name, bad] of Object.entries({
-    x: "x.com/not/profile", channel: " ", telegram: "https://t.me.example.org/canal",
+    x: "x.com/not/profile",
     destination: "javascript:void(0)", post: "twitter.com/user", returnSeconds: -1,
     nextSeconds: 4, language: "z"
   })) assert.ok(parseCampaign({ ...example, [name]: bad }).errors[name]);
 });
 
 test("exportação mantém texto com tags como dados e preserva caracteres especiais", () => {
-  const config = { ...example, channel: "</script>$&$'🟠" };
+  const config = { ...example, destination: "https://example.org/?q=</script>$&$'🟠" };
   const serialized = exportPage("%%CAMPAIGN%%", config);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), config);
+});
+
+test("a campanha padrão contém três tarefas e abre o X de @dellanioz", () => {
+  assert.deepEqual(steps, ["paste", "follow", "repost", "unlock"]);
+  const flow = start();
+  assert.equal(flow.target, "https://x.com/dellanioz");
+  assert.equal(example.post, "");
+  assert.equal(flow.completed, 1);
+  flow.open(1000);
+  flow.next(9000);
+  assert.equal(flow.target, sample);
+  assert.equal(flow.completed, 2);
+});
+
+test("o modo fixo exige o link de uma publicação", () => {
+  assert.ok(parseCampaign({ ...example, mode: "fixed", post: "" }).errors.post);
+  assert.equal(parseCampaign({ ...example, mode: "fixed", post: fixed }).value.post, fixed);
 });

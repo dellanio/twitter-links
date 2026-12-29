@@ -4,67 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Drop</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232d303a'/%3E%3Cpath d='M14 18a4 4 0 0 0 6 0l4-4a4.24 4.24 0 1 0-6-6l-2 2m2 4a4 4 0 0 0-6 0l-4 4a4.24 4.24 0 1 0 6 6l2-2' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Linkdrop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23bba5ff'/%3E%3Cpath stroke-width='3' stroke='%23141418' fill='none' d='M16 22a5 5 0 0 0 7 0l5-5a5 5 0 0 0-7-7l-2 2M24 18a5 5 0 0 0-7 0l-5 5a5 5 0 0 0 7 7l2-2'/%3E%3C/svg%3E">
   <style>%%STYLE%%</style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><div class="water"></div></div>
-  %%EDITOR%%
-  <select class="language" id="language" aria-label="Idioma">
-    <option value="pt">Português</option>
-    <option value="en">English</option>
-    <option value="es">Español</option>
-    <option value="fr">Français</option>
-    <option value="hi">हिन्दी</option>
-  </select>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <svg aria-hidden="true" width="0" height="0" class="defs">
     <symbol id="chain" viewBox="0 0 24 24">
       <path d="M10 14a4.3 4.3 0 0 0 6 0l3-3a4.24 4.24 0 0 0-6-6l-1 1M14 10a4.3 4.3 0 0 0-6 0l-3 3a4.24 4.24 0 0 0 6 6l1-1"/>
     </symbol>
-    <symbol id="x-mark" viewBox="0 0 28 28">
-      <circle cx="14" cy="14" r="14" fill="#000"/>
-      <path fill="#fff" fill-rule="evenodd" d="M6 6h5.2l4.1 5.5L20.1 6h1.5l-5.7 6.4L22.8 22h-5.2l-4.4-6.1L7.8 22H6.3l6.3-7ZM8.1 7.1 18.2 21h2.5L10.6 7.1Z"/>
-    </symbol>
-    <symbol id="plane" viewBox="0 0 28 28">
-      <circle cx="14" cy="14" r="14" fill="#22a8e8"/>
-      <path fill="white" d="M6.3 13.5 20 8c.8-.3 1.2.1 1.1.9l-2.4 11.3c-.2.9-.8 1.1-1.5.6l-4.4-3.3-2.2 2.1.4-3.8 7.3-6-9 5.4-3-.9q-1-.4 0-.8Z"/>
-    </symbol>
-    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zm3 0V7a4 4 0 0 1 8-1"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="4"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m0-11h6m-3-3v6"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.8a5.85 5.85 0 0 1 8.3-8.2 5.85 5.85 0 0 1 8.3 8.2Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="x-mark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h6.35l5.11 6.84L19.53 2h2.12l-7.2 8.13L22.75 22h-6.37l-5.5-7.58L4.14 22H2l7.92-8.91ZM4.98 3.6l12.22 16.8h2.66L7.59 3.6Z"/></symbol>
   </svg>
+  <header class="topbar">
+    %%LOGO%%
+    <div class="controls">
+      %%EDITOR%%
+      <div class="language">
+        <svg class="line" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+        <span id="locale" aria-hidden="true"></span>
+        <svg class="line" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="language" aria-label="Idioma">
+          <option value="pt">Português</option><option value="en">English</option>
+          <option value="es">Español</option><option value="fr">Français</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </header>
   <main class="layout">
-    <section class="intro">
-      <div class="accounts">
-        <a class="pill" id="profile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#x-mark"/></svg><span></span></a>
-        <a class="pill" id="channel" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg><span></span></a>
-      </div>
-      <h1><span id="lead"></span> <span class="accent" id="accent"></span></h1>
-      <p id="summary"></p>
-      <ol id="checklist"></ol>
-    </section>
-    <section class="card" aria-labelledby="heading">
-      <header class="top"><span id="how"></span><span id="position"></span></header>
-      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="panel">
-        <span class="number" aria-hidden="true"></span>
-        <svg class="icon" aria-hidden="true"><use href="#chain"/></svg>
-        <div class="tag" id="tag"></div>
-        <h2 id="heading" tabindex="-1"></h2>
-        <p id="description"></p>
-        <div class="entry">
-          <input id="url" type="url" inputmode="url" spellcheck="false" autocorrect="off" autocapitalize="none" aria-describedby="message" autocomplete="off" maxlength="2048">
-          <button id="paste" class="primary" type="button"></button>
+    <div class="ticket">
+      <section class="cover">
+        <h1><span id="lead"></span> <span class="underscore"><span id="accent"></span>
+          <svg viewBox="0 0 220 23" preserveAspectRatio="none" aria-hidden="true"><path d="M3 18Q85 -2 216 7Q173 6 52 21" stroke="#e4ff60" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="#e4ff60"/></svg>
+        </span></h1>
+        <div class="art" aria-hidden="true">
+          <svg class="decor" viewBox="0 0 360 275" fill="none">
+            <g transform="translate(48 152) rotate(-10)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0-36Q4-4 27 0Q4 4 0 36Q-4 4-27 0Q-4-4 0-36Z" fill="#e4ff60"/>
+              <path d="M34-54Q36-39 47-37Q36-35 34-20Q32-35 21-37Q32-39 34-54Z" fill="currentColor"/>
+            </g>
+            <path d="M299 8Q302 39 324 42Q302 45 299 76Q296 45 274 42Q296 39 299 8Z" fill="currentColor"/>
+            <path d="M330 61Q332 76 343 78Q332 80 330 95Q328 80 317 78Q328 76 330 61Z" fill="white"/>
+            <path d="M299 206l18 5m-36 6 14 17m-34-9 4 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="177" cy="256" rx="79" ry="9" fill="#1b1134" opacity=".18"/>
+          </svg>
+          <img src="data:image/webp;base64,%%LOCK%%" width="800" height="800" alt="">
         </div>
-        <a class="primary action" id="action" target="_blank" rel="noopener noreferrer" hidden></a>
-        <p id="message" role="status" aria-live="polite"></p>
-      </div>
-      <nav>
-        <button id="back" type="button"></button>
-        <span class="dots" aria-hidden="true"></span>
-        <button id="next" type="button"></button>
-      </nav>
-      <p id="count"></p>
-    </section>
+        <div class="owner">
+          <a id="profile" target="_blank" rel="noopener noreferrer">
+            <svg class="line" aria-hidden="true"><use href="#x-mark"/></svg>
+            <span></span>
+            <svg class="line" width="15" height="15" aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+      <div class="seam" aria-hidden="true"></div>
+      <section class="card" aria-labelledby="heading">
+        <ol id="checklist"></ol>
+        <div class="panel">
+          <p id="tag"></p>
+          <h2 id="heading" tabindex="-1"></h2>
+          <p id="description"></p>
+          <div class="entry">
+            <label class="visually-hidden" for="url" id="field"></label>
+            <svg class="line" aria-hidden="true"><use href="#chain"/></svg>
+            <input id="url" type="url" inputmode="url" spellcheck="false" autocapitalize="none" aria-describedby="message" autocomplete="off" maxlength="2048">
+            <button id="paste" type="button">
+              <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="2"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+              <span></span>
+            </button>
+          </div>
+          <a class="button secondary" id="action" target="_blank" rel="noopener noreferrer" hidden>
+            <svg class="line social" aria-hidden="true"><use href="#x-mark"/></svg>
+            <span></span><svg class="line" aria-hidden="true"><use href="#out"/></svg>
+          </a>
+          <p id="message" role="status" aria-atomic="true"></p>
+          <div class="nav">
+            <button id="back" type="button"><svg class="line" aria-hidden="true"><use href="#arrow"/></svg><span></span></button>
+            <button id="next" class="primary" type="button"><span></span><svg class="line" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="note">
+          <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Zm-3 10 2 2 4-4"/></svg>
+          <span id="privacy"></span>
+        </div>
+      </section>
+    </div>
+    <p class="byline"><span id="by"></span> <a href="https://x.com/dellanioz" target="_blank" rel="noopener noreferrer">@dellanioz</a></p>
   </main>
   <noscript>Ative o JavaScript para abrir esta página.</noscript>
   <script id="campaign" type="application/json">%%CAMPAIGN%%</script>

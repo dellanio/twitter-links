@@ -1,4 +1,4 @@
-import { example, draftKey, parseCampaign, loadDraft, exportPage } from "./campaign.js";
+import { example, draftKey, progressKey, parseCampaign, loadDraft, exportPage } from "./campaign.js";
 
 const $ = selector => document.querySelector(selector);
 const template = JSON.parse($("#template").textContent);
@@ -8,9 +8,9 @@ const offline = location.protocol === "file:";
 const draft = loadDraft();
 let previewUrl;
 
-for (const [name, val] of Object.entries(draft || example)) fields[name].value = val;
+for (const [name, val] of Object.entries(draft || example)) fields[name].value = name === "x" ? "@" + val : val;
 fields.mode.value = fields.post.value ? "fixed" : "visitor";
-if (draft) $("#help").textContent = "Você está editando a configuração salva neste navegador.";
+if (draft) $("#help").textContent = "Seu rascunho está salvo neste navegador.";
 if (offline) {
   $("#home").hidden = true;
   $("button[value=preview]").textContent = "Testar site";
@@ -33,11 +33,22 @@ function updateMode() {
     : "Cada visitante abre o post que colou na primeira etapa.";
 }
 updateMode();
-form.addEventListener("input", clearErrors);
+form.addEventListener("input", event => {
+  const field = event.target;
+  if (field.name === "mode") {
+    $("#post-error")?.remove();
+    fields.post.removeAttribute("aria-invalid");
+    fields.post.removeAttribute("aria-describedby");
+  }
+  field.closest("label")?.querySelector(".error")?.remove();
+  field.removeAttribute("aria-invalid");
+  field.removeAttribute("aria-describedby");
+  $("#status").textContent = "";
+});
 form.addEventListener("change", updateMode);
 $("#clear").addEventListener("click", () => {
   clearErrors();
-  for (const key of ["x", "channel", "telegram", "post", "destination"]) fields[key].value = "";
+  for (const key of ["x", "post", "destination"]) fields[key].value = "";
   fields.x.focus();
   $("#help").textContent = "Preencha os campos e teste a página antes de baixar.";
 });
@@ -61,14 +72,13 @@ form.addEventListener("submit", event => {
   clearErrors();
   const values = Object.fromEntries(new FormData(form));
   if (values.mode === "visitor") values.post = "";
-  else if (!values.post.trim()) return showErrors({ post: "Informe o link do post fixo." });
   const { value, errors } = parseCampaign(values);
   if (errors) return showErrors(errors);
 
   let saved = false;
   try {
     localStorage.setItem(draftKey, JSON.stringify(value));
-    localStorage.removeItem("social-drop:progress:v1:demo");
+    localStorage.removeItem(progressKey + "demo");
     saved = true;
   } catch { /* Ainda é possível baixar e conferir o arquivo. */ }
 

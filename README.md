@@ -1,37 +1,47 @@
-# Desbloqueio de link por etapas
+# Linkdrop
 
-Página estática em cinco telas, com perfil do X, canal do Telegram, post e link final configuráveis. A página conta o tempo de visita a partir de cada clique. Os visitantes seguem a conta, entram no canal e interagem com o post por conta própria.
+Criado por [@dellanioz](https://x.com/dellanioz).
 
-![Tela inicial do desbloqueio com o campo para colar um link do X](docs/previa.png)
+O Linkdrop cria uma página de três etapas para liberar um endereço depois de duas visitas ao X. O editor gera um único arquivo HTML com a ilustração, os ícones, a fonte e toda a lógica da página.
 
-Por padrão, cada etapa externa é liberada quando a pessoa volta à página após 6 segundos ou usa **Avançar** após 8 segundos. A contagem começa no clique. O site não confirma seguidores, curtidas, repostagens ou inscrições.
+![Linkdrop no computador, com o perfil @dellanioz e as três tarefas antes do acesso](docs/previa.png)
 
-## Configurar e publicar
+[Ver no celular](docs/celular.png) · [Ver o configurador](docs/configurar.png) · [Entender a lógica](ANALISE.md)
 
-1. Abra **Configurar** no canto superior esquerdo da prévia ou acesse `/configurar.html`.
-2. Substitua o perfil do X, o nome e o link do canal do Telegram, o post e o destino final. Os dados iniciais mostram o perfil, o canal e o post da referência. O destino inicial é `https://example.com/`.
-3. Use **Post fixo** para abrir a mesma publicação para todos ou **Post colado pelo visitante** para usar a da primeira tela.
-4. Defina os tempos em segundos e o idioma inicial. O segundo prazo é contado desde o mesmo clique e deve ser igual ou maior que o primeiro.
-5. Escolha **Salvar e testar** para percorrer o fluxo. O rascunho fica no navegador atual. Os botões sociais abrem páginas reais em outra aba.
-6. Volte a **Configurar** e use **Baixar site**. Publique o `index.html` gerado na raiz de uma hospedagem estática. A fonte, os estilos, os ícones e os scripts estão incluídos. O arquivo baixado abre o fluxo do visitante sem o editor.
+## Como funciona
 
-Para uma nova campanha, volte ao configurador, altere os dados, baixe outro arquivo e substitua o publicado. O rascunho salvo neste navegador não altera o site em produção. No modo local, o botão **Testar site** abre uma prévia em outra aba.
+| Etapa | Ação do visitante | O que a página verifica |
+| --- | --- | --- |
+| 1. Post | Colar o endereço de uma publicação do X | O formato do link e o ID numérico |
+| 2. Seguir | Abrir o perfil de [@dellanioz](https://x.com/dellanioz) ou o perfil configurado | O clique e o tempo desde a abertura |
+| 3. Interagir | Abrir a publicação para curtir e repostar | Um novo clique e uma nova espera |
 
-**Use destinos que possam ser públicos.** O link fica dentro do HTML baixado. Qualquer pessoa que tenha esse arquivo pode ler a configuração. A implementação não recolhe logins, senhas ou tokens. O navegador armazena localmente a etapa, o endereço normalizado do post, o idioma, as visitas concluídas e o horário do clique pendente. O botão Colar solicita a leitura da área de transferência apenas quando acionado. Se a permissão falhar, o campo aceita a colagem manual.
+Depois das três etapas, **Acessar conteúdo** abre o endereço final em outra aba.
 
-## Projeto
+Por padrão, cada visita ao X exige **6 segundos** se a página detectar a saída e a volta à aba. Sem essa confirmação, **Continuar** fica disponível após **8 segundos**. O relógio começa no clique e os prazos não se somam.
 
-- `src/campaign.js` define os exemplos, a validação e a criação do arquivo exportado.
-- `src/flow.js` define as transições entre as telas e os prazos.
-- `src/page.*` contém a interface do visitante. As traduções ficam em `src/words.js`.
-- `src/configurar.*` contém o editor em português.
-- `build.mjs` empacota as páginas. A pasta `dist/` contém a prévia e o configurador. Para hospedar só a página dos visitantes, envie apenas o arquivo gerado por **Baixar site**.
-- `assets/Archivo-OFL.txt` contém a licença da fonte Archivo. O texto também acompanha o HTML gerado.
-- [Avaliação da lógica do produto](ANALISE.md)
+> O Linkdrop não pede credenciais nem consulta a API do X. Não há confirmação de que a pessoa seguiu, curtiu ou repostou. O destino está no HTML, portanto use um link que possa ser público.
 
-## Desenvolvimento
+## Criar uma campanha
 
-Use Node.js 20 ou mais recente e Python 3. Na pasta do projeto, execute
+1. Na prévia, abra **Configurar** no topo da página. No celular, toque no ícone de ajustes.
+2. Escolha o perfil do X e o idioma inicial. Estão disponíveis português, inglês, espanhol, francês e hindi.
+3. Deixe **Post colado pelo visitante** para abrir a publicação da primeira etapa. Selecione **Post fixo** para enviar todos à mesma publicação.
+4. Ajuste os prazos e substitua `https://example.com/` pelo seu destino.
+5. Use **Salvar e testar**. Para gerar a página dos visitantes, volte ao editor e clique em **Baixar site**.
+
+O perfil da campanha pode mudar. O crédito de criação continua apontando para [@dellanioz](https://x.com/dellanioz).
+
+## Publicar
+
+- **Página dos visitantes** — Hospede o `index.html` baixado pelo editor. Esse arquivo funciona sozinho e não exibe o botão de configuração.
+- **Demonstração com editor** — Importe este repositório na Vercel. O [vercel.json](vercel.json) usa `npm run build` e publica `dist/`. O editor fica em `/configurar.html`.
+
+O rascunho fica no navegador de quem edita. Para atualizar uma campanha já publicada, exporte o HTML novamente e substitua o arquivo hospedado. Os valores da demonstração ficam em [src/campaign.js](src/campaign.js).
+
+## Executar localmente
+
+Com Node.js 20 ou mais recente e Python 3 instalados, execute na raiz do repositório
 
 ```sh
 npm ci
@@ -39,11 +49,11 @@ npm run build
 npm start
 ```
 
-Acesse [a prévia](http://localhost:3000/) ou [o editor](http://localhost:3000/configurar.html). Execute `npm run build` novamente depois de editar o código-fonte. O arquivo `vercel.json` prepara a versão com editor para a Vercel.
+Abra [a prévia](http://localhost:3000/) ou [o configurador](http://localhost:3000/configurar.html). Depois de alterar os arquivos em `src/`, rode `npm run build` novamente.
 
-## Testes
+## Testar
 
-Execute `npm test` para testar as regras e os limites de tempo. Para testar a interface, deixe o servidor ativo e, em outro terminal, execute os comandos abaixo. Se o Chromium já estiver instalado no sistema, a instalação do navegador pode ser omitida.
+Use `npm test` para validar as regras de navegação, os dois modos de publicação e os limites de tempo. Para os testes de interface, mantenha o servidor local em execução e rode em outro terminal
 
 ```sh
 python -m pip install playwright
@@ -51,4 +61,6 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
-O teste de navegador usa um contexto isolado, intercepta as saídas para sites externos e abre os bytes do arquivo exportado por HTTP local. Ele percorre as cinco telas em cinco idiomas, em nove larguras de 320 a 1440 pixels.
+A suíte intercepta as saídas para o X e para o destino. Ela testa o download, a página exportada, a restauração do progresso e as quatro telas em cinco idiomas e nove larguras. Para usar outra porta, defina `LINKDROP_URL` com a URL da sua prévia local.
+
+A fonte Archivo acompanha o projeto sob a [SIL Open Font License](assets/Archivo-OFL.txt).
